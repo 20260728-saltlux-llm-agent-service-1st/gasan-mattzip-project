@@ -36,6 +36,21 @@
 
 > 📍 예시로 추가할 맛집: **청년감자탕순대국 가산디지털단지점** (가산디지털단지역 9번출구 인근)
 
+전체 흐름을 먼저 그림으로 보면, 원본 저장소 → 내 Fork → 내 로컬을 오가며 아래와 같은 순서로 진행됩니다.
+
+```mermaid
+flowchart LR
+    UP[("🏠 원본 저장소<br/>(Organization)")]
+    FK[("🍴 내 Fork 저장소<br/>(개인 계정)")]
+    LOCAL[["💻 내 로컬 저장소"]]
+
+    UP -->|"① Fork"| FK
+    FK -->|"② git clone"| LOCAL
+    LOCAL -->|"③ 맛집 정보 작성<br/>add · commit · push"| FK
+    FK -->|"④ Pull Request"| UP
+    UP -.->|"⑤ 강사 Merge 후<br/>Sync fork (선택, 3-7)"| FK
+```
+
 
 
 ### 3-1. 프로젝트 Fork
